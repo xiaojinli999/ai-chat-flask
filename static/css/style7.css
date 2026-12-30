@@ -1,0 +1,491 @@
+/* =========================================================
+   AI 应用前端实战 - 第5节：基础美化
+   对应文件：style.css
+   覆盖页面：index.html、tickets.html
+   ========================================================= */
+
+/* ========== 1. 全局基础 ========== */
+
+/* 所有元素统一盒模型：宽度包含 padding 和 border，尺寸更好算 */
+* {
+    box-sizing: border-box;
+}
+
+/* 页面整体：背景、字体、默认文字颜色、四周留白 */
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1e293b;
+    background-color: #eef2f7;
+}
+
+/* 标题默认去掉浏览器自带的过大上边距 */
+h1, h2, h3 {
+    margin-top: 0;
+    color: #0f172a;
+}
+
+/* 段落默认行高，阅读更舒服 */
+p {
+    line-height: 1.6;
+}
+
+/* 链接基础颜色与 hover */
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ========== 2. 聊天页整体卡片 ========== */
+
+/* 聊天页外层容器：居中白色卡片 + 圆角 + 阴影 */
+.chat-app {
+    max-width: 720px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+    padding: 16px;
+}
+
+/* ========== 3. 顶部区域 ========== */
+
+/* 顶部 header：蓝色底、白色字、圆角 */
+header {
+    padding: 1px 16px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+/* 顶部标题文字必须是白色，否则蓝底深字对比度差 */
+header h1 {
+    color: #ffffff;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+/* header 里的段落文字 */
+header p {
+    margin: 4px 0;
+    color: #dbeafe;
+    font-size: 13px;
+}
+
+/* header 里的链接：浅色文字，hover 变白 */
+header a {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+header a:hover {
+    color: #bfdbfe;
+}
+
+/* ========== 4. 消息区基础样式 ========== */
+
+/* 消息区先只做基础留白和纵向间距，不做滚动固定，留给第6节 */
+#chat-box {
+    padding: 8px 0;
+}
+
+/* 系统提示：灰底、小字、圆角 */
+.sys-msg {
+    padding: 8px 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    background-color: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+}
+
+/* 用户消息：浅蓝底、圆角 */
+.user-msg {
+    padding: 10px 14px;
+    margin: 8px 0;
+    border-radius: 12px;
+    background-color: #dbeafe;
+    color: #1e3a8a;
+}
+
+/* AI 消息：浅灰白底、浅边框、圆角 */
+.ai-msg {
+    padding: 12px 14px;
+    margin: 8px 0;
+    border-radius: 12px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+/* AI 消息里的标题 */
+.ai-msg h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+/* AI 消息正文 */
+.ai-msg p {
+    margin: 6px 0;
+}
+
+/* 时间小字 */
+.time {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* 头像：圆形 + 垂直对齐 */
+.ai-msg img {
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* 快捷问题列表：先基础样式，不做 Flex 胶囊，留给第7节 */
+.quick-list {
+    margin: 12px 0;
+    padding-left: 20px;
+    color: #334155;
+}
+
+.quick-list li {
+    margin: 4px 0;
+}
+
+/* 帮助链接、工单入口等辅助链接 */
+.help-link,
+.admin-link {
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+/* ========== 5. 底部输入区 ========== */
+
+/* 输入区底部留一点分隔感 */
+#input-box {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* 每一行表单控件：垂直间距 */
+.form-row {
+    margin-bottom: 10px;
+}
+
+/* 标签文字 */
+label {
+    display: inline-block;
+    margin-bottom: 4px;
+    color: #334155;
+    font-size: 13px;
+}
+
+/* 输入框、文本域、下拉框统一基础外观 */
+textarea,
+input[type="text"],
+input[type="password"],
+select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1e293b;
+    background-color: #ffffff;
+    outline: none;
+}
+
+/* 聊天输入框铺满宽度，禁止手动拖拽变形 */
+textarea {
+    width: 100%;
+    resize: none;
+}
+
+/* 文件上传控件基础间距 */
+input[type="file"] {
+    font-size: 13px;
+}
+
+/* 聚焦效果：边框变蓝 + 柔和光晕，替代默认 outline */
+textarea:focus,
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="file"]:focus,
+select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* 按钮组：先简单横向间距，完整固定布局留给第6/7节 */
+.btn-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* 按钮基础样式 */
+.btn {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+/* 主按钮：发送 */
+.btn.primary {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+/* 危险按钮：停止 */
+.btn.danger {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+/* 次要按钮：清空 */
+.btn.secondary {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+/* hover：不是禁用状态时稍微变淡 */
+.btn:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+/* active：点击瞬间轻微缩放 */
+.btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+/* disabled：禁用状态半透明、不可点 */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========== 6. 客服工单表格（tickets.html） ========== */
+
+/* 表格整体：铺满、合并边框、白底、圆角、阴影 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    margin-top: 16px;
+}
+
+/* 表格标题 */
+caption {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px;
+    text-align: left;
+    color: #0f172a;
+}
+
+/* 单元格基础边距与底边框 */
+th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+/* 表头：浅灰底、深灰字、加粗 */
+th {
+    background-color: #f1f5f9;
+    color: #334155;
+    font-weight: 600;
+}
+
+/* 最后一行去掉底边框，视觉更干净 */
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* 表格行 hover 轻微高亮（可选加分） */
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+
+
+
+/* ========== 第6节：聊天窗口布局 ========== */
+
+.chat-app {
+    max-width: 720px;
+    height: calc(100vh - 48px); /* 明确高度：滚动生效的前提 */
+    margin: 0 auto;
+    padding: 16px;
+    background-color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+
+    display: flex;              /* 开启 Flex */
+    flex-direction: column;     /* 主轴纵向：header → main → footer */
+    overflow: hidden;           /* 容器本身不滚，圆角不被内部滚动破坏 */
+}
+
+header {
+    flex-shrink: 0;             /* 顶部固定，不被压缩 */
+    flex: 1;
+}
+
+#chat-box {
+    flex: 1;                    /* 占满中间剩余高度 */
+    min-height: 0;              /* 防止内容撑开 flex 子项，滚动更稳 */
+    overflow-y: auto;           /* 内容多时中间独立滚动 */
+    padding: 8px 12px;
+    background-color: #f8fafc;
+    border-radius: 10px;
+}
+
+#input-box {
+    flex-shrink: 0;             /* 底部固定，不被消息挤压 */
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+
+
+
+/* 第7节：消息区：纵向 Flex + 间距 + 默认从左侧排 */
+#chat-box {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px;
+    background-color: #f8fafc;
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* 系统提示 */
+.sys-msg {
+    align-self: center;
+    max-width: 85%;
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background-color: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* 用户气泡 */
+.user-msg {
+    align-self: flex-end;
+    max-width: 78%;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border-bottom-right-radius: 4px;
+    background-color: #2563eb;
+    color: #ffffff;
+    line-height: 1.6;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+/* AI 外层：头像+气泡横排 */
+.ai-msg {
+    align-self: flex-start;
+    max-width: 82%;
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* AI 头像 */
+.ai-msg .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* AI 气泡内容 */
+.ai-msg .bubble {
+    max-width: 100%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border-bottom-left-radius: 4px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+    line-height: 1.6;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.ai-msg .bubble h3 {
+    font-size: 14px;
+    margin: 0 0 6px;
+}
+
+.ai-msg .bubble p {
+    margin: 0 ;
+}
+
+/* 时间小字 */
+.time {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* 快捷问题胶囊 */
+.quick-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.quick-list li {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background-color: #f8fafc;
+    color: #334155;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.quick-list li:hover {
+    background-color: #e2e8f0;
+}

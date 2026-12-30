@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 让页面在手机上按设备宽度显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 客服聊天页</title>
+    <!-- 第5节新增：引入外部样式表，负责基础美化 -->
+    <link rel="stylesheet" href="../static/css/style7.css">
+</head>
+<body>
+
+    <!-- 整个聊天应用的外层卡片容器，供 CSS .chat-app 做居中、圆角、阴影 -->
+    <div class="chat-app">
+
+        <!-- 顶部区域：客服标题、在线状态、工单页入口 -->
+        <header>
+            <h1>🤖 AI 客服</h1>
+            <p>在线状态：在线</p>
+            <!-- 第4节新增：跳转到客服工单列表页 -->
+            <p>
+                <a href="tickets.html">查看客服工单列表</a>
+            </p>
+        </header>
+
+        <!-- 消息区域：系统提示、用户消息、AI 消息、快捷问题、帮助链接 -->
+        <main id="chat-box">
+
+            <!-- 系统提示 -->
+            <p class="sys-msg">你好！我是 AI 客服，请问有什么可以帮你？</p>
+
+            <!-- 用户消息：span 标出“我：” -->
+            <p class="user-msg">
+                <span>我：</span>怎么重置密码？
+            </p>
+
+            <!-- AI 消息：头像 + 角色名 + 正文 + 强调 + 换行 + 时间 -->
+            <div class="ai-msg">
+                <img src="../static/img/uploads/cat.png" alt="AI 客服头像" width="40">
+                <div class="bubble">
+                <h3>AI 客服</h3>
+                <p>
+                    你可以点击登录页的 <strong>“忘记密码”</strong>，<br>
+                    再通过绑定的手机号验证后重置。
+                </p>
+                <span class="time">刚刚</span>
+                </div>
+            </div>
+
+            <!-- 快捷问题列表 -->
+            <ul class="quick-list">
+                <li>怎么重置密码？</li>
+                <li>帮我查询订单</li>
+                <li>转人工客服</li>
+            </ul>
+
+            <!-- 帮助链接 -->
+            <p class="help-link">
+                查看 <a href="https://example.com/help" target="_blank">帮助中心</a>
+            </p>
+
+        </main>
+
+        <!-- 底部输入区域 -->
+        <footer id="input-box">
+
+            <!-- 表单包裹：action/method 先做结构认识，JS 阶段再拦截提交 -->
+            <form id="chat-form" action="/chat" method="post">
+
+                <!-- 问题分类下拉框（扩展控件认识） -->
+                <div class="form-row">
+                    <label for="category">问题分类：</label>
+                    <select id="category" name="category" class="category-select">
+                        <option value="general">一般咨询</option>
+                        <option value="order">订单问题</option>
+                        <option value="account">账号问题</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+
+                <!-- 多行聊天输入框 -->
+                <div class="form-row">
+                    <label for="msg-input">你的问题：</label>
+                    <textarea
+                        id="msg-input"
+                        name="question"
+                        class="msg-input"
+                        rows="2"
+                        placeholder="请输入你的问题..."
+                    ></textarea>
+                </div>
+
+                <!-- 上传截图入口（扩展控件认识，先不接后端） -->
+                <div class="form-row">
+                    <label for="screenshot">上传截图：</label>
+                    <input type="file" id="screenshot" name="screenshot" accept="image/*">
+                </div>
+
+                <!-- 按钮组：发送/停止/清空 -->
+                <div class="btn-group">
+                    <button type="submit" id="send-btn" class="btn primary">发送</button>
+                    <button type="button" id="stop-btn" class="btn danger" disabled>停止</button>
+                    <button type="button" id="clear-btn" class="btn secondary">清空</button>
+                    <button type="button" id="fetch-btn" class="btn secondary">Fetch接口测试</button>
+                </div>
+
+            </form>
+
+        </footer>
+
+    </div>
+	<script src = "../static/js/test1.js"></script>
+</body>
+</html>
